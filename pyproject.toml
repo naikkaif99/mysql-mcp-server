@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mysql-mcp"
+version = "1.0.0"
+description = "Production-ready MySQL database MCP server (STDIO) built on the official MCP Python SDK."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.0,<3",
+    "mysql-connector-python>=9.0",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "python-dotenv>=1.0",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+mysql-mcp = "mysql_mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["mysql_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires a live MySQL server and TEST_DB_NAME"]
